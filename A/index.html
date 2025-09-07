@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GiGi AI</title>
+    <link rel="stylesheet" href="gigi2.css">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="sidebar">
+            <h2>Cuộc trò chuyện</h2>
+            <button id="new-chat" class="new-chat-btn">+ Cuộc trò chuyện mới</button>
+            <ul id="chat-list"></ul>
+        </div>
+
+        <div class="main-chat">
+            <div id="chat-header" class="chat-header">
+                <div class="gigi-info">
+                    <span class="gigi-icon">🐉</span>
+                    <span class="gigi-name">GiGi</span>
+                </div>
+            </div>
+
+            <div id="welcome-message">
+                <h1>Chào mừng bạn đến với GiGi!</h1>
+                <p>Hãy bắt đầu trò chuyện với GiGi bằng cách nhập tin nhắn dưới đây.</p>
+            </div>
+            <div id="chat-box" class="chat-box"></div>
+
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Nhập tin nhắn..." />
+                <button id="send-btn" class="send-btn">Gửi</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <p>Bạn có chắc chắn muốn xóa cuộc trò chuyện này không?</p>
+            <div class="modal-buttons">
+                <button id="confirm-delete-btn" class="confirm-btn">Xóa</button>
+                <button id="cancel-delete-btn" class="cancel-btn">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="gg.js"></script>
+</body>
+</html>

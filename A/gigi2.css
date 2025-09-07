@@ -1,0 +1,312 @@
+/* Tổng thể và Reset */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; /* Nền xám nhạt */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Container chính của ứng dụng */
+.chat-container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 80vh;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* Sidebar (Danh sách cuộc trò chuyện) */
+.sidebar {
+    width: 280px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.new-chat-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.new-chat-btn:hover {
+    background-color: #0056b3;
+}
+
+.chat-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.chat-item:hover {
+    background-color: #e2e6ea;
+    transform: translateX(5px);
+}
+
+.chat-item span {
+    flex-grow: 1;
+    color: #333;
+    font-size: 0.95em;
+}
+
+.chat-item button { /* Nút xóa */
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background-color 0.3s ease;
+    margin-left: 10px;
+}
+
+.chat-item button:hover {
+    background-color: #c82333;
+}
+
+/* Main Chat Area */
+.main-chat {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Chat Header (GiGi) */
+.chat-header {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-bottom: 1px solid #0056b3;
+}
+
+.gigi-info {
+    display: flex;
+    align-items: center;
+}
+
+.gigi-icon {
+    font-size: 1.5em; /* Kích thước icon GiGi */
+    margin-right: 10px;
+}
+
+.gigi-name {
+    font-size: 1.2em;
+}
+
+/* Chat Box */
+#chat-box {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #fdfdfd;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Welcome Message */
+#welcome-message {
+    text-align: center;
+    color: #666;
+    margin-top: 50px;
+    font-size: 1.1em;
+}
+
+/* Message Styling */
+.message {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 18px; /* Bo tròn mạnh hơn */
+    max-width: 75%; /* Tăng chiều rộng tin nhắn */
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Khoảng cách giữa icon và text */
+    word-wrap: break-word; /* Đảm bảo từ dài không tràn ra ngoài */
+    white-space: pre-wrap; /* Giữ nguyên định dạng xuống dòng, khoảng trắng */
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    margin-left: auto; /* Đẩy tin nhắn người dùng sang phải */
+    justify-content: flex-end; /* Căn nội dung sang phải */
+    border-bottom-right-radius: 5px; /* Giảm bo tròn góc dưới phải */
+}
+
+.user-message::before {
+  content: "👤"; /* Emoji cho người dùng */
+  order: 1; /* Đặt icon ra phía sau text */
+  font-size: 1.2em; /* Kích thước icon */
+}
+
+.gigi-message {
+    background-color: #e9ecef;
+    color: #333;
+    margin-right: auto; /* Đẩy tin nhắn GiGi sang trái */
+    justify-content: flex-start; /* Căn nội dung sang trái */
+    border-bottom-left-radius: 5px; /* Giảm bo tròn góc dưới trái */
+}
+
+.gigi-message::before {
+  content: "🐉"; /* Emoji cho GiGi */
+  order: 0; /* Đặt icon ở phía trước text (mặc định) */
+  font-size: 1.2em; /* Kích thước icon */
+}
+
+/* Chat Input Area */
+.chat-input-area {
+    display: flex;
+    padding: 15px 20px;
+    border-top: 1px solid #e0e0e0;
+    background-color: #fff;
+    gap: 10px;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 25px; /* Bo tròn input */
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#user-input:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.send-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px; /* Bo tròn nút gửi */
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.send-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Confirmation Modal (Tùy chỉnh) */
+.modal {
+    display: none; /* Ban đầu ẩn */
+    position: fixed;
+    z-index: 1000; /* Đảm bảo nằm trên mọi thứ */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 320px;
+    max-width: 90%;
+    color: #333;
+}
+
+.modal.near-button {
+    position: absolute; /* Sử dụng absolute để định vị gần nút */
+    width: auto;
+    height: auto;
+    background-color: transparent; /* Nền trong suốt */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Bóng nhỏ hơn */
+    border-radius: 8px;
+    z-index: 10;
+    transform: translateY(0); /* Đảm bảo không bị dịch chuyển bất ngờ */
+}
+
+.modal.near-button .modal-content {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 15px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.modal-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.confirm-btn {
+    background-color: #dc3545; /* Màu đỏ */
+    color: white;
+}
+
+.confirm-btn:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background-color: #6c757d; /* Màu xám */
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
