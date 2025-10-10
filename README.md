@@ -1,2 +1,2 @@
 # gigi
-BOT
+AI agent
